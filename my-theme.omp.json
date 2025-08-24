@@ -1,0 +1,85 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "white",
+          "style": "plain",
+          "template": "╭─",
+          "type": "text"
+        },
+        {
+          "foreground": "white",
+          "properties": {
+            "time_format": "15:04"
+          },
+          "style": "plain",
+          "template": " ♥ {{ .CurrentDate | date .Format }} |",
+          "type": "time"
+        },
+        {
+          "foreground": "white",
+          "style": "plain",
+          "template": "  ",
+          "type": "shell"
+        },
+        {
+          "foreground": "white",
+          "style": "plain",
+          "template": "  ",
+          "type": "root"
+        },
+        {
+          "foreground": "white",
+          "properties": {
+            "folder_icon": " ",
+            "folder_separator_icon": "  ",
+            "home_icon": "󰀆 "
+          },
+          "style": "plain",
+          "template": " {{ .Path }} ",
+          "type": "path"
+        },
+        {
+          "foreground": "white",
+          "style": "plain",
+          "properties": {
+            "branch_icon": " ",
+            "fetch_status": true,
+            "fetch_upstream_icon": true,
+            "fetch_worktree_count": true
+          },
+          "template": " {{ .UpstreamIcon }}  {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} ✎ {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} ✔ {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} וֹ {{ .StashCount }}{{ end }} ",
+          "type": "git"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "white",
+          "properties": {
+            "always_enabled": true
+          },
+          "style": "plain",
+          "template": "╰─ ",
+          "type": "status"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "console_title_template": "{{ .Folder }}",
+  "transient_prompt": {
+    "foreground": "white",
+    "background": "transparent",
+    "template": " "
+  },
+  "version": 3
+}
